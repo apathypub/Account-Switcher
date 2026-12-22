@@ -1,0 +1,20 @@
+{
+  "name": "apathy-switcher",
+  "productName": "apathy switcher",
+  "version": "1.0.6",
+  "description": "Open-source Steam account switcher: Steam Guard codes (maFile), SSFN, trade confirmations and ban status. Talks only to Steam.",
+  "main": "main.js",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "bundle": "esbuild src/steam-extra.src.js --bundle --platform=node --target=node20 --format=cjs --outfile=steam-extra.js",
+    "start": "npm run bundle && electron .",
+    "dist": "npm run bundle && electron-packager . \"apathy switcher\" --platform=win32 --arch=x64 --asar --out=dist --overwrite --ignore=\"^/(src|dist|docs|node_modules|README\\.md|LICENSE|\\.gitignore|package-lock\\.json)\""
+  },
+  "devDependencies": {
+    "@electron/packager": "20.3.1",
+    "electron": "33.4.11",
+    "esbuild": "0.28.2",
+    "steam-session": "1.9.4"
+  }
+}
